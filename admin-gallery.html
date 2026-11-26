@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة معرض كسرة - لوحة التحكم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .sidebar-drawer {
+      position: fixed; top: 0; right: -280px; width: 280px; height: 100%;
+      background: var(--card-bg, #fff); border-left: 1px solid var(--line);
+      box-shadow: -5px 0 15px rgba(0,0,0,0.1); transition: right 0.3s ease; z-index: 1000;
+      display: flex; flex-direction: column; padding: 20px;
+    }
+    .sidebar-drawer.open { right: 0; }
+    .drawer-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4); display: none; z-index: 999;
+    }
+    .drawer-overlay.open { display: block; }
+    .menu-toggle-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-color, #333); display: flex; align-items: center; }
+    .drawer-nav a { display: block; padding: 12px 15px; color: var(--text-color); text-decoration: none; border-radius: 6px; margin-bottom: 8px; font-weight: 500; transition: background 0.2s; }
+    .drawer-nav a:hover, .drawer-nav a.active { background: rgba(0,0,0,0.05); color: var(--accent); }
+  </style>
+</head>
+<body class="admin-body">
+
+  <!-- النافذة المنسدلة (Drawer) -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="sidebar-drawer" id="sidebarDrawer">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid var(--line); padding-bottom: 15px;">
+      <h3 style="font-family: var(--font-serif); margin: 0; font-size: 18px;">قائمة الإدارة</h3>
+      <button id="closeDrawer" style="background:none; border:none; font-size: 20px; cursor:pointer;">&times;</button>
+    </div>
+    <nav class="drawer-nav" style="flex: 1;">
+      <a href="admin.html">إدارة النصوص</a>
+      <a href="admin-gallery.html" class="active">إدارة معرض كسرة</a>
+      <a href="index.html">الرئيسية للموقع</a>
+    </nav>
+    <div style="border-top: 1px solid var(--line); padding-top: 15px;">
+      <button id="drawerLogoutBtn" class="admin-btn" style="width: 100%; color: #b83333; border-color: #b83333; cursor: pointer;">تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <header class="site-header">
+    <div class="header-container" style="display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <button class="menu-toggle-btn" id="menuToggleBtn" title="القائمة">
+          &#9776;
+        </button>
+        <a href="admin-gallery.html" class="brand" style="text-decoration:none;">كسرَة - إدارة المعرض</a>
+      </div>
+      <div class="header-actions" id="authActionsContainer"></div>
+    </div>
+  </header>
+
+  <main class="main-container" style="max-width: 900px; margin: 30px auto; padding: 0 20px;">
+    
+    <!-- قسم تسجيل الدخول للمعرض (إن لم يكن مسجلاً) -->
+    <section id="authSection" class="auth-section" style="display: none; max-width: 450px; margin: 60px auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--line);">
+      <div style="text-align: center; margin-bottom: 24px;">
+        <p class="eyebrow">تسجيل الدخول</p>
+        <h2 style="font-family: var(--font-serif); font-size: 24px;">أهلاً بك مجدداً</h2>
+      </div>
+      <form id="authForm" style="display: flex; flex-direction: column; gap: 16px;">
+        <div>
+          <label style="font-size: 13px; display: block; margin-bottom: 6px;">البريد الإلكتروني</label>
+          <input type="email" id="authEmail" required style="width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 6px; font-family: var(--font-sans);" placeholder="name@example.com">
+        </div>
+        <div>
+          <label style="font-size: 13px; display: block; margin-bottom: 6px;">كلمة المرور</label>
+          <input type="password" id="authPassword" required style="width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 6px; font-family: var(--font-sans);" placeholder="••••••••">
+        </div>
+        <button type="submit" id="authSubmitBtn" class="primary-btn" style="margin-top: 10px; border: none; cursor: pointer; text-align: center; width: 100%;">تسجيل الدخول</button>
+      </form>
+    </section>
+
+    <!-- لوحة تحكم المعرض الحصرية -->
+    <section id="adminDashboard" style="display: none;">
+      <div class="section-heading" style="margin-bottom: 20px;">
+        <div>
+          <p class="eyebrow">إدارة المعرض المرئي</p>
+          <h2 id="galleryFormHeading">إضافة عنصر جديد لـ "معرض كسرة"</h2>
+        </div>
+      </div>
+
+      <!-- نموذج إضافة / تعديل عنصر المعرض -->
+      <div style="background: var(--card-bg); border: 1px solid var(--line); padding: 30px; border-radius: 12px; margin-bottom: 40px;">
+        <form id="galleryForm" style="display: flex; flex-direction: column; gap: 16px;">
+          <input type="hidden" id="editingGalleryId">
+          <div>
+            <label style="font-size: 13px; display: block; margin-bottom: 6px;">عنوان الصورة / المعرض</label>
+            <input type="text" id="galleryTitle" placeholder="عنوان العنصر" required style="width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 6px; font-family: var(--font-sans);">
+          </div>
+          <div>
+            <label style="font-size: 13px; display: block; margin-bottom: 6px;">الوصف (اختياري)</label>
+            <textarea id="galleryDesc" placeholder="الوصف..." rows="3" style="width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 6px; font-family: var(--font-sans);"></textarea>
+          </div>
+          <div>
+            <label style="font-size: 13px; display: block; margin-bottom: 6px; color: var(--muted);">اختر الصور (من 1 إلى 3 صور كحد أقصى) - (اتركها فارغة في حال التعديل إن لم ترد تغيير الصور):</label>
+            <input type="file" id="galleryFiles" accept="image/*" multiple style="padding: 5px;">
+          </div>
+          <div style="display: flex; gap: 12px;">
+            <button type="submit" class="primary-btn" style="border: none; cursor: pointer;">نشر في المعرض</button>
+            <button type="button" id="cancelGalleryEditBtn" class="admin-btn" style="display: none; cursor: pointer;">إلغاء التعديل</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- قائمة عناصر المعرض مع خيارات الحذف والتعديل -->
+      <div>
+        <h3 style="font-family: var(--font-serif); font-size: 22px; margin-bottom: 20px;">عناصر المعرض المنشورة</h3>
+        <div id="adminGalleryList" style="display: flex; flex-direction: column; gap: 12px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

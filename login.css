@@ -1,0 +1,91 @@
+/* تنسيقات صفحة تسجيل الدخول المخصصة لـ كسرة */
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  justify-content: space-between;
+  background-color: var(--bg, #fbfbfa);
+  color: var(--text, #111);
+  font-family: 'Tajawal', sans-serif;
+  margin: 0;
+}
+
+.login-container {
+  max-width: 400px;
+  width: 100%;
+  margin: 80px auto;
+  padding: 40px;
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--line, #e5e5e5);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  box-sizing: border-box;
+}
+
+.login-container h2 {
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: var(--muted, #666);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line, #ddd);
+  border-radius: 6px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 15px;
+  background: transparent;
+  color: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--accent, #b45309);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--text, #111);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  transition: background 0.2s;
+}
+
+.submit-btn:hover {
+  background: var(--accent, #b45309);
+}
+
+.back-home {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--muted, #666);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back-home:hover {
+  color: var(--text, #111);
+}

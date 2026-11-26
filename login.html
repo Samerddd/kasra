@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>تسجيل الدخول - كسرة</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+  
+  <!-- Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="brand">كسرَة</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="login-container">
+      <h2>تسجيل الدخول</h2>
+      
+      <div id="errorMsg" style="color: #dc2626; font-size: 14px; margin-bottom: 15px; text-align: center; display: none;"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">البريد الإلكتروني</label>
+          <input type="email" id="email" required placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label for="password">كلمة المرور</label>
+          <input type="password" id="password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="submit-btn" id="loginBtn">دخول</button>
+      </form>
+      
+      <a href="index.html" class="back-home">← العودة للرئيسية</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p>© <span id="year"></span> كسرة. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script>
+    const SUPABASE_URL = 'https://axrxmnmldebwxvvsgilu.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_2U7JNtOnGI0178zARDEh3A_XhwFAPQ5';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const loginForm = document.getElementById('loginForm');
+    const errorDiv = document.getElementById('errorMsg');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const btn = document.getElementById('loginBtn');
+
+      errorDiv.style.display = 'none';
+      btn.textContent = 'جاري تسجيل الدخول...';
+      btn.disabled = true;
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        errorDiv.textContent = 'خطأ في البريد أو كلمة المرور.';
+        errorDiv.style.display = 'block';
+        btn.textContent = 'دخول';
+        btn.disabled = false;
+      } else {
+        window.location.href = 'admin.html';
+      }
+    });
+  </script>
+</body>
+</html>

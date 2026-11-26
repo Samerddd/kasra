@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>مفضلتي - كسرة</title>
+  <link rel="stylesheet" href="style.css"> <!-- ضع رابط ملف الـ CSS الخاص بك هنا -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body style="background: var(--bg, #f9f8f6); font-family: sans-serif; padding: 40px;">
+  <div style="max-width: 800px; margin: 0 auto;">
+    <h1 style="font-family: serif; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #333; padding-bottom: 10px;">النصوص المفضلة</h1>
+    <div id="favoritesContainer">
+      <p style="color: #666;">جاري تحميل المفضلة...</p>
+    </div>
+    <div style="margin-top: 30px;">
+      <a href="index.html" style="color: #b85d33; text-decoration: none;">← العودة للرئيسية</a>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://axrxmnmldebwxvvsgilu.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_2U7JNtOnGI0178zARDEh3A_XhwFAPQ5';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (!session) {
+        alert('يجب تسجيل الدخول للوصول إلى صفحة المفضلة.');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const container = document.querySelector('#favoritesContainer');
+      
+      // جلب المفضلة الخاصة بالمستخدم الحالي مع بيانات النصوص المرتبطة بها
+      const { data, error } = await supabaseClient
+        .from('favorites')
+        .select('posts (*)')
+        .eq('user_id', session.user.id);
+
+      if (error) {
+        container.innerHTML = `<p style="color: red;">خطأ في جلب المفضلة: ${error.message}</p>`;
+        return;
+      }
+
+      if (!data || data.length === 0 || !data[0].posts) {
+        container.innerHTML = '<p style="color: #666;">ليس لديك أي نصوص في قائمة المفضلة حتى الآن.</p>';
+        return;
+      }
+
+      container.innerHTML = data.map(item => {
+        const p = item.posts;
+        if (!p) return '';
+        return `
+          <div style="background: #fff; border: 1px solid #e5e5e5; padding: 20px; border-radius: 8px; margin-bottom: 15px;">
+            <span style="font-size: 11px; color: #b85d33; font-weight: bold;">${p.category}</span>
+            <h3 style="font-family: serif; font-size: 20px; margin: 6px 0;">${p.title}</h3>
+            <p style="color: #555; font-size: 14px; line-height: 1.6;">${p.excerpt || p.body}</p>
+          </div>
+        `;
+      }).join('');
+    });
+  </script>
+</body>
+</html>

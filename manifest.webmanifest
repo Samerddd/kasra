@@ -1,0 +1,20 @@
+{
+  "name": "كسرة",
+  "short_name": "كسرة",
+  "description": "مساحة أدبية للشعر والحكايات والخواطر",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#12100f",
+  "theme_color": "#12100f",
+  "icons": [
+    {
+      "src": "/kasra-app-icon.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

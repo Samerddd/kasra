@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كسرة - مساحة أدبية شخصية</title>
+  <meta name="theme-color" content="#12100f">
+  <meta name="application-name" content="كسرة">
+  <meta name="apple-mobile-web-app-title" content="كسرة">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="kasra-app-icon.png">
+  <link rel="icon" type="image/png" href="kasra-app-icon.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css?v=20261110b">
+  
+  <!-- Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-container">
+      <a href="#" class="brand" data-page="home">كسرَة</a>
+      
+      <nav class="site-nav">
+        <a href="#" class="nav-link active" data-page="home">الرئيسية</a>
+        <a href="#" class="nav-link" data-page="شعر">الشعر</a>
+        <a href="#" class="nav-link" data-page="حكايات">الحكايات</a>
+        <a href="#" class="nav-link" data-page="خواطر">الخواطر</a>
+        <a href="#" class="nav-link" data-page="هل ينال المرء ما يود ؟">هل ينال المرء ما يود ؟</a>
+        <a href="#" class="nav-link" data-page="favorites">المفضلة</a>
+        <a href="#" class="nav-link" data-page="معرض كسرة">معرض كسرة</a>
+      </nav>
+
+      <!-- تم إزالة زر تسجيل الدخول من هنا نهائياً -->
+      <div class="header-actions"></div>
+    </div>
+  </header>
+
+  <main id="mainContainer" class="main-container">
+    <!-- يتم تعبئة المحتوى ديناميكياً -->
+  </main>
+
+  <dialog id="postDialog" class="post-dialog">
+    <div class="dialog-content">
+      <button class="close-dialog" aria-label="إغلاق">&times;</button>
+      <div id="dialogArticle"></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p>© <span id="year"></span> كسرة. جميع الحقوق محفوظة.</p>
+      <a href="#" id="backToTop" class="back-to-top">العودة للأعلى ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261110b"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+</body>
+
+<!-- نموذج زر المشاركة المباشر -->
+<button type="button" class="share-btn share-btn-auto" 
+        data-title="عنوان النص أو الصورة" 
+        data-text="اقتباس أو وصف مختصر للمنشور" 
+        data-url="https://kasra-sam-b5f7.vercel.app/">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+        <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/>
+    </svg>
+    <span>مشاركة</span>
+</button>
+</html>
